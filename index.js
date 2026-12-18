@@ -537,35 +537,35 @@ app.delete('/addProduct/:id',async(req, res)=>{
 })
 
 
-// const product_schema=new mongoose.Schema(
-//     {
-//         id:Number,
-//         name:String, 
-//         price:Number ,
-//         ratting:Number
-//     })
-// const products= mongoose.model("products" ,product_schema)
-// app.post("/product",(req,res)=>{
-//     const post = products.create(req.body);
-//     res.json(post);
-// })
-// app.get("/product", async(req,res)=>{
-//     const get = await products.find();
-//     res.send(get);
-// })
-// app.get("/product/:id", async(req,res)=>{
-//     const get =await products.findOne({id:req.params.id})
-//     res.send(get)
-// })
-// app.put("/product/:id",async(req,res)=>{
-//     const put =await products.findOneAndUpdate
-//     (
-//         {id:req.params.id},req.body,{new:true}
-//     )
-//     res.json(put)
-// })
-// app.delete("/product/:id",async(req,res)=>{
-//     const del = await products.findOneAndDelete({id:req.params.id})
-//     res.json(del)
-// })
+const product_schema=new mongoose.Schema(
+    {
+        id:Number,
+        name:String, 
+        price:Number ,
+        ratting:Number
+    })
+const products= mongoose.model("products" ,product_schema)
+app.post("/product",(req,res)=>{
+    const post = products.create(req.body);
+    res.json(post);
+})
+app.get("/product", async(req,res)=>{
+    const get = await products.find();
+    res.send(get);
+})
+app.get("/product/:id", async(req,res)=>{
+    const get =await products.findOne({id:req.params.id})
+    res.send(get)
+})
+app.put("/product/:id",async(req,res)=>{
+    const put =await products.findOneAndUpdate
+    (
+        {id:req.params.id},req.body,{new:true}
+    )
+    res.json(put)
+})
+app.delete("/product/:id",async(req,res)=>{
+    const del = await products.findOneAndDelete({id:req.params.id})
+    res.json(del)
+})
 
